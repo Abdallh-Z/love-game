@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💘 لعبة العشاق أونلاين</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@latest/arabic-400-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@latest/arabic-600-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@latest/arabic-700-normal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cairo@latest/arabic-900-normal.css">
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<style>
+:root{
+  --bg:#170821; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.13);
+  --pink:#ff4d8d; --pink2:#ff8fb8; --gold:#ffd166; --violet:#a855f7; --red:#ff3b6b;
+  --txt:#fff5f9; --mut:#c9a8bd;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:radial-gradient(1200px 700px at 80% -10%,#3b0f3a 0%,transparent 60%),radial-gradient(1000px 600px at 10% 110%,#4a1030 0%,transparent 55%),var(--bg);color:var(--txt);min-height:100vh;overflow-x:hidden}
+#heartsBg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.fh{position:absolute;bottom:-40px;animation:floatUp linear infinite;opacity:.28}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-55vh) rotate(15deg) translateX(22px)}100%{transform:translateY(-115vh) rotate(-10deg)}}
+#fx{position:fixed;inset:0;z-index:70;pointer-events:none}
+header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;gap:8px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:1.05rem}
+.logo .cube{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--pink),var(--violet));display:grid;place-items:center;font-size:1.25rem;box-shadow:0 0 24px rgba(255,77,141,.55)}
+.icon-btn{background:var(--card);border:1px solid var(--line);color:var(--txt);width:40px;height:40px;border-radius:12px;cursor:pointer;font-size:1rem;transition:.25s}
+.icon-btn:hover{background:rgba(255,255,255,.15);transform:translateY(-2px)}
+.badge-net{display:none;align-items:center;gap:6px;font-size:.7rem;background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.35);color:#86efac;padding:5px 11px;border-radius:99px;font-weight:700}
+.badge-net.local{background:rgba(250,204,21,.1);border-color:rgba(250,204,21,.35);color:#fde047}
+.badge-net .dot{width:7px;height:7px;border-radius:50%;background:currentColor;animation:blink 1.4s infinite}
+@keyframes blink{50%{opacity:.25}}
+#scoreBar{display:none;position:relative;z-index:5;max-width:760px;margin:0 auto 10px;padding:0 16px}
+#scoreBar.show{display:block;animation:fadeUp .5s ease}
+.sb{display:flex;align-items:center;gap:10px;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:10px 16px;backdrop-filter:blur(12px)}
+.sb-side{flex:1;display:flex;align-items:center;gap:9px;min-width:0}
+.sb-side.left{flex-direction:row-reverse;text-align:left}
+.sb-av{width:44px;height:44px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:rgba(255,77,141,.16);border:2px solid rgba(255,77,141,.55);position:relative}
+.sb-side.left .sb-av{background:rgba(168,85,247,.16);border-color:rgba(168,85,247,.55)}
+.crown{position:absolute;top:-16px;font-size:.95rem;animation:bob 1.6s ease-in-out infinite;display:none}
+.crown.show{display:block}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-8deg)}}
+.sb-name{font-weight:800;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:120px}
+.sb-hearts{font-weight:900;color:var(--pink2);font-size:.95rem;direction:ltr}
+.sb-mid{flex:none;font-size:1.5rem;animation:pulseHeart 1.2s ease-in-out infinite}
+@keyframes pulseHeart{50%{transform:scale(1.25);filter:drop-shadow(0 0 12px rgba(255,59,107,.9))}}
+.floating-heart{position:fixed;z-index:80;font-weight:900;font-size:1.1rem;color:var(--gold);pointer-events:none;animation:flyUp 1.3s ease forwards;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+@keyframes flyUp{to{transform:translateY(-70px);opacity:0}}
+main{position:relative;z-index:5;max-width:980px;margin:0 auto;padding:6px 16px 90px}
+.screen{display:none}.screen.active{display:block;animation:fadeUp .45s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:26px;backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.hero{text-align:center;padding:22px 8px 10px}
+.hero .big-emo{font-size:3.2rem;animation:bob 2s ease-in-out infinite;display:inline-block}
+.hero h1{font-size:clamp(1.8rem,6vw,2.7rem);font-weight:900;line-height:1.4;background:linear-gradient(90deg,#ffd166,#ff8fb8,#ff4d8d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);font-weight:600;margin-top:6px}
+label.fld{display:block;font-weight:800;margin-bottom:8px;color:var(--pink2);font-size:.9rem}
+input[type=text]{width:100%;background:rgba(255,255,255,.06);border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;color:var(--txt);font-size:1.02rem;font-weight:700;outline:none;transition:.25s;font-family:'Cairo'}
+input[type=text]:focus{border-color:var(--pink);box-shadow:0 0 0 4px rgba(255,77,141,.15)}
+.code-input{direction:ltr;text-align:center;letter-spacing:.5em;font-size:1.5rem;font-weight:900;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;width:100%;border:none;border-radius:16px;padding:15px 20px;font-size:1.05rem;font-weight:800;cursor:pointer;transition:.22s;font-family:'Cairo';color:#fff}
+.btn:active{transform:scale(.96)}
+.btn-love{background:linear-gradient(135deg,#ff4d8d,#a855f7);box-shadow:0 12px 34px rgba(255,77,141,.42)}
+.btn-love:hover{transform:translateY(-2px)}
+.btn-gold{background:linear-gradient(135deg,#f59e0b,#ffd166);color:#3a2400}
+.btn-ghost{background:rgba(255,255,255,.07);border:1.5px solid var(--line)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+.btn-sm{width:auto;padding:10px 18px;font-size:.9rem;border-radius:12px}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.err-box{display:none;margin-top:14px;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.4);color:#fca5a5;border-radius:13px;padding:12px 15px;font-weight:700;font-size:.9rem}
+.hint{color:var(--mut);font-size:.78rem;font-weight:600;margin-top:14px;line-height:1.8}
+.room-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:820px){.room-wrap{grid-template-columns:1fr}}
+.room-code-box{text-align:center}
+.room-code-box .lbl{color:var(--mut);font-weight:700;font-size:.88rem}
+.big-code{direction:ltr;font-size:clamp(2.2rem,8vw,3.2rem);font-weight:900;letter-spacing:.35em;margin:8px 0 16px;background:linear-gradient(90deg,#ffd166,#ff4d8d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.share-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.players-row{display:flex;gap:12px;margin-top:20px}
+.pcard{flex:1;background:rgba(10,4,18,.5);border:1.5px solid var(--line);border-radius:16px;padding:14px;text-align:center;transition:.3s}
+.pcard.ready{border-color:rgba(74,222,128,.5);box-shadow:0 0 24px rgba(74,222,128,.15)}
+.pcard .av{font-size:2rem;margin-bottom:4px}
+.pcard .pname{font-weight:800;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .ptag{font-size:.72rem;color:var(--mut);font-weight:700;margin-top:2px}
+.waiting{margin-top:18px;text-align:center;color:var(--mut);font-weight:700}
+.radar{width:60px;height:60px;margin:0 auto 10px;position:relative}
+.radar span{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,77,141,.6);animation:ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+.radar span:nth-child(2){animation-delay:.6s}.radar span:nth-child(3){animation-delay:1.2s}
+.radar .core{position:absolute;inset:22px;border-radius:50%;background:var(--pink);box-shadow:0 0 20px var(--pink)}
+@keyframes ping{0%{transform:scale(.35);opacity:1}100%{transform:scale(1);opacity:0}}
+.dots::after{content:'';animation:dots 1.5s steps(4,end) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+.chat-card{display:flex;flex-direction:column;min-height:320px}
+.chat-card h3{font-size:1rem;margin-bottom:10px}
+.chat-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px;min-height:170px;max-height:300px;scrollbar-width:thin}
+.msg{max-width:85%;padding:8px 13px;border-radius:14px;font-size:.88rem;font-weight:600;line-height:1.5;animation:fadeUp .3s ease;word-break:break-word}
+.msg .who{display:block;font-size:.66rem;color:var(--mut);font-weight:800;margin-bottom:2px}
+.msg.me{align-self:flex-start;background:linear-gradient(135deg,rgba(255,77,141,.3),rgba(168,85,247,.28));border:1px solid rgba(255,77,141,.4);border-bottom-left-radius:4px}
+.msg.them{align-self:flex-end;background:rgba(255,255,255,.08);border:1px solid var(--line);border-bottom-right-radius:4px}
+.msg.sys{align-self:center;background:none;color:var(--mut);font-size:.74rem;text-align:center}
+.chat-form{display:flex;gap:8px;margin-top:10px}
+.chat-form input{flex:1;padding:11px 14px;font-size:.9rem;border-radius:12px}
+.chat-form button{flex:none;width:46px;height:46px;border-radius:12px;border:none;background:linear-gradient(135deg,#ff4d8d,#a855f7);color:#fff;font-size:1.1rem;cursor:pointer}
+#fabChat{position:fixed;bottom:22px;left:22px;z-index:84;width:56px;height:56px;border-radius:50%;border:none;background:linear-gradient(135deg,#ff4d8d,#a855f7);color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 10px 30px rgba(255,77,141,.5);display:none;transition:.25s}
+#fabChat:hover{transform:scale(1.1)}
+#fabChat .ub{position:absolute;top:-4px;right:-4px;background:var(--gold);color:#3a2400;font-size:.68rem;font-weight:900;min-width:20px;height:20px;border-radius:99px;display:none;align-items:center;justify-content:center;padding:0 5px}
+#fabChat .ub.show{display:flex}
+#chatPanel{position:fixed;bottom:0;left:0;right:0;z-index:88;max-width:560px;margin:0 auto;background:rgba(28,9,32,.98);border:1px solid rgba(255,77,141,.4);border-bottom:none;border-radius:22px 22px 0 0;padding:16px;transform:translateY(110%);transition:.35s cubic-bezier(.34,1.3,.64,1)}
+#chatPanel.open{transform:none}
+.cp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-weight:900}
+.cp-head button{background:none;border:none;color:var(--mut);font-size:1.2rem;cursor:pointer}
+.hub-title{text-align:center;font-weight:900;font-size:1.3rem;margin:8px 0 16px}
+.hub-title span{color:var(--gold)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.modes{grid-template-columns:1fr}}
+.mode-card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:22px;padding:22px 18px;cursor:pointer;transition:.28s;overflow:hidden;text-align:right}
+.mode-card:hover{transform:translateY(-5px);border-color:rgba(255,77,141,.6);box-shadow:0 18px 46px rgba(255,77,141,.22)}
+.mode-card .m-emo{font-size:2.3rem;display:block;margin-bottom:8px}
+.mode-card h3{font-weight:900;font-size:1.08rem;margin-bottom:4px}
+.mode-card p{color:var(--mut);font-size:.82rem;font-weight:600;line-height:1.6}
+.mode-card .m-badge{position:absolute;top:14px;left:14px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.4);color:var(--gold);font-size:.66rem;font-weight:800;padding:4px 10px;border-radius:99px}
+.hub-foot{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.hub-foot .btn{flex:1;min-width:160px}
+.back-row{margin-bottom:14px}
+.sec-title{text-align:center;font-weight:900;font-size:1.2rem;margin-bottom:16px}
+.sec-title small{display:block;color:var(--mut);font-weight:600;font-size:.8rem;margin-top:3px}
+.sec-title b{color:var(--gold)}
+.wheel-zone{display:flex;flex-direction:column;align-items:center;gap:14px}
+.wheel-holder{position:relative;width:min(84vw,350px);height:min(84vw,350px)}
+.pointer{position:absolute;top:-8px;left:50%;transform:translateX(-50%);z-index:6;font-size:1.9rem;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6));transition:.15s}
+.pointer.tick{transform:translateX(-50%) scale(1.3) rotate(8deg)}
+#wheelCv{width:100%;height:100%;border-radius:50%;box-shadow:0 0 0 8px rgba(255,255,255,.08),0 0 60px rgba(255,77,141,.3),0 24px 60px rgba(0,0,0,.5)}
+.wheel-turn{text-align:center;font-weight:800;color:var(--pink2)}
+.wheel-turn b{color:var(--gold)}
+.tod-wrap{max-width:560px;margin:0 auto;text-align:center}
+.tod-btns{display:flex;gap:12px;margin-bottom:18px}
+.btn-truth{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
+.btn-dare{background:linear-gradient(135deg,#ef4444,#f59e0b)}
+.tod-card{position:relative;min-height:250px;perspective:1000px}
+.tod-inner{position:relative;width:100%;min-height:250px;transition:transform .65s cubic-bezier(.4,1.4,.5,1);transform-style:preserve-3d}
+.tod-inner.flipped{transform:rotateY(180deg)}
+.tod-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:24px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:1.5px solid var(--line)}
+.tod-front{background:linear-gradient(150deg,rgba(255,77,141,.16),rgba(168,85,247,.14));backdrop-filter:blur(10px)}
+.tod-front .qmark{font-size:3.6rem;animation:bob 1.8s infinite}
+.tod-front h3{font-weight:900;font-size:1.2rem}
+.tod-front p{color:var(--mut);font-weight:600;font-size:.88rem}
+.tod-back{transform:rotateY(180deg);background:rgba(12,4,20,.88);backdrop-filter:blur(12px)}
+.tod-back .cat{font-size:.78rem;font-weight:900;padding:5px 14px;border-radius:99px;background:rgba(255,209,102,.15);border:1px solid rgba(255,209,102,.4);color:var(--gold)}
+.tod-back .txt{font-size:1.15rem;font-weight:800;line-height:1.9}
+.tod-back .big-emo{font-size:2.4rem}
+.tod-actions{display:none;gap:10px;margin-top:16px;flex-wrap:wrap}
+.tod-actions.show{display:flex;animation:fadeUp .4s ease}
+.tod-actions .btn{flex:1;min-width:140px}
+.btn-ok{background:linear-gradient(135deg,#22c55e,#4ade80);color:#04240f}
+.btn-no{background:rgba(239,68,68,.16);border:1.5px solid rgba(239,68,68,.5);color:#fca5a5}
+.wait-note{margin-top:14px;color:var(--gold);font-weight:800;animation:blink 1.4s infinite}
+.compat-wrap{max-width:560px;margin:0 auto}
+.compat-prog{display:flex;gap:6px;margin-bottom:14px}
+.compat-prog span{flex:1;height:7px;border-radius:99px;background:rgba(255,255,255,.1);transition:.4s}
+.compat-prog span.done{background:linear-gradient(90deg,var(--pink),var(--violet))}
+.compat-qnum{text-align:center;color:var(--gold);font-weight:900;font-size:.88rem;margin-bottom:6px}
+.compat-q{text-align:center;font-size:clamp(1.1rem,4.5vw,1.4rem);font-weight:900;line-height:1.8;margin-bottom:18px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt-btn{background:rgba(255,255,255,.06);border:1.5px solid var(--line);color:var(--txt);border-radius:15px;padding:14px 18px;font-size:1rem;font-weight:700;cursor:pointer;transition:.22s;text-align:center;font-family:'Cairo'}
+.opt-btn:hover{background:rgba(255,77,141,.16);border-color:var(--pink);transform:translateY(-2px)}
+.opt-btn.picked{background:rgba(74,222,128,.15);border-color:rgba(74,222,128,.6);color:#86efac}
+.opt-btn:disabled{opacity:.55;cursor:default;transform:none}
+.reveal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.reveal-card{background:rgba(10,4,18,.55);border:1.5px solid var(--line);border-radius:18px;padding:16px 12px;text-align:center;animation:popIn .5s cubic-bezier(.34,1.56,.64,1) backwards}
+.reveal-card:nth-child(2){animation-delay:.35s}
+@keyframes popIn{from{transform:scale(.5);opacity:0}}
+.reveal-card .r-emo{font-size:1.8rem}
+.reveal-card .r-name{font-weight:800;color:var(--pink2);font-size:.82rem;margin:4px 0}
+.reveal-card:nth-child(2) .r-name{color:#c4b5fd}
+.reveal-card .r-ans{font-weight:900;font-size:.92rem;line-height:1.6}
+.verdict{text-align:center;font-weight:900;font-size:1.2rem;margin-bottom:14px;min-height:38px}
+.verdict.match{color:#4ade80;text-shadow:0 0 22px rgba(74,222,128,.5)}
+.verdict.nomatch{color:var(--gold)}
+.duel-wrap{max-width:640px;margin:0 auto}
+.duel-rounds{display:flex;gap:8px;justify-content:center;margin-bottom:12px}
+.duel-rounds span{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.12);transition:.3s}
+.duel-rounds span.w0{background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.duel-rounds span.w1{background:var(--violet);box-shadow:0 0 10px var(--violet)}
+.duel-rounds span.wx{background:#ef4444}
+.duel-col{display:flex;flex-direction:column;gap:10px}
+.dz{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;transition:.15s;border:1.5px solid var(--line);border-radius:22px;color:#fff;position:relative;font-family:'Cairo';padding:18px;user-select:none}
+#dzMine{min-height:230px;background:linear-gradient(160deg,rgba(255,77,141,.22),rgba(168,85,247,.12));border-color:rgba(255,77,141,.4)}
+#dzMine:active{filter:brightness(1.5);transform:scale(.99)}
+#dzThem{min-height:110px;background:rgba(255,255,255,.04);cursor:default;opacity:.85}
+#dzThem.flash{background:rgba(168,85,247,.3);border-color:var(--violet)}
+.dz .dz-name{font-weight:900;font-size:1.25rem;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.dz .dz-emo{font-size:2.4rem}
+.dz .dz-hint{font-size:.76rem;color:rgba(255,255,255,.6);font-weight:700}
+.duel-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;width:min(42vw,160px);height:min(42vw,160px);border-radius:50%;background:rgba(15,5,25,.94);border:2px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:12px;transition:.2s;box-shadow:0 0 50px rgba(0,0,0,.6);pointer-events:none}
+.duel-center.go{background:radial-gradient(circle,#22c55e,#15803d);border-color:#4ade80;transform:translate(-50%,-50%) scale(1.18);box-shadow:0 0 70px rgba(74,222,128,.7)}
+.duel-center .dc-emo{font-size:2.1rem}
+.duel-center .dc-txt{font-weight:900;font-size:.92rem;line-height:1.5}
+.duel-center .dc-sub{font-size:.66rem;color:rgba(255,255,255,.7);font-weight:700}
+#modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;background:rgba(10,3,18,.8);backdrop-filter:blur(8px);padding:18px}
+#modal.show{display:flex}
+.modal-card{background:linear-gradient(160deg,#2a1030,#1b0a24);border:1.5px solid rgba(255,77,141,.4);border-radius:26px;padding:30px 26px;max-width:480px;width:100%;text-align:center;animation:popIn .45s cubic-bezier(.34,1.56,.64,1);max-height:88vh;overflow-y:auto}
+.modal-card .m-emo{font-size:3.4rem;animation:bob 2s infinite;display:inline-block}
+.modal-card .m-cat{display:inline-block;margin-top:8px;font-size:.74rem;font-weight:900;padding:5px 15px;border-radius:99px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.45);color:var(--gold)}
+.modal-card h2{font-weight:900;font-size:1.35rem;margin:10px 0 8px;line-height:1.6}
+.modal-card .m-txt{font-weight:800;font-size:1.05rem;line-height:2;color:#ffe9f2;margin-bottom:18px}
+.modal-btns{display:flex;flex-direction:column;gap:10px}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(100px);z-index:95;background:rgba(40,12,45,.96);border:1px solid rgba(255,77,141,.55);padding:12px 24px;border-radius:15px;font-weight:800;font-size:.9rem;transition:.35s cubic-bezier(.34,1.56,.64,1);opacity:0;max-width:92vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+</style>
+</head>
+<body>
+<div id="heartsBg"></div>
+<canvas id="fx"></canvas>
+
+<header>
+  <div class="logo"><div class="cube">💘</div><span>لعبة العشاق</span></div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <div class="badge-net" id="netBadge"><span class="dot"></span><span id="netBadgeTxt">أونلاين</span></div>
+    <button class="icon-btn" id="soundBtn" title="الصوت">🔊</button>
+  </div>
+</header>
+
+<div id="scoreBar">
+  <div class="sb">
+    <div class="sb-side">
+      <div class="sb-av">🧑‍🦱<span class="crown" id="crownA">👑</span></div>
+      <div><div class="sb-name" id="sbNameA">—</div><div class="sb-hearts">❤️ <span id="sbHrA">0</span></div></div>
+    </div>
+    <div class="sb-mid">💖</div>
+    <div class="sb-side left">
+      <div class="sb-av">👩<span class="crown" id="crownB">👑</span></div>
+      <div><div class="sb-name" id="sbNameB">—</div><div class="sb-hearts">❤️ <span id="sbHrB">0</span></div></div>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="screen active" id="scrHome">
+    <div class="hero">
+      <span class="big-emo">💑</span>
+      <h1>لعبة العشاق أونلاين</h1>
+      <p>واحد يعمل غرفة والتاني يدخل بالكود — والضحك والتحديات بينكم لايف 🔥</p>
+    </div>
+    <div class="card" style="max-width:520px;margin:0 auto">
+      <label class="fld">اسمك</label>
+      <input type="text" id="nameInput" maxlength="14" placeholder="اكتب اسمك يا جميل...">
+      <div style="height:16px"></div>
+      <button class="btn btn-love" id="btnCreate">💘 اعمل غرفة جديدة</button>
+      <div style="text-align:center;color:var(--mut);font-weight:800;margin:16px 0 10px">— أو عندك كود؟ —</div>
+      <input type="text" id="codeInput" class="code-input" maxlength="6" placeholder="XXXXXX" autocomplete="off">
+      <div style="height:12px"></div>
+      <button class="btn btn-gold" id="btnJoin">🔑 انضم للغرفة</button>
+      <div class="err-box" id="homeErr"></div>
+      <p class="hint">💡 اللعب أونلاين بين موبايلين: افتحوا نفس اللينك، واحد يعمل غرفة ويبعت الكود للتاني. ولو النت قاطع هتتحول تلقائي لوضع محلي (تبويبين على نفس الجهاز).</p>
+    </div>
+  </section>
+
+  <section class="screen" id="scrRoom">
+    <div class="room-wrap">
+      <div class="card">
+        <div class="room-code-box">
+          <div class="lbl">كود الغرفة — ابعتوه لحبيبكم/تكم</div>
+          <div class="big-code" id="roomCodeView">------</div>
+          <div class="share-row">
+            <button class="btn btn-love btn-sm" id="btnCopy">📋 نسخ الكود</button>
+            <button class="btn btn-ghost btn-sm" id="btnShare">📤 مشاركة</button>
+            <button class="btn btn-ghost btn-sm" id="btnLeaveRoom" style="color:#fca5a5">خروج</button>
+          </div>
+        </div>
+        <div class="players-row">
+          <div class="pcard ready">
+            <div class="av" id="pcMeAv">🧑‍🦱</div>
+            <div class="pname" id="pcMeName">أنت</div>
+            <div class="ptag">جاهز ✓</div>
+          </div>
+          <div class="pcard" id="pcOpp">
+            <div class="av" id="pcOppAv">❓</div>
+            <div class="pname" id="pcOppName">في الانتظار</div>
+            <div class="ptag" id="pcOppTag">لسه مدخلش</div>
+          </div>
+        </div>
+        <div class="waiting">
+          <div class="radar"><span></span><span></span><span></span><div class="core"></div></div>
+          <div id="roomStatusTxt">في انتظار الحب<span class="dots"></span></div>
+        </div>
+      </div>
+      <div class="card chat-card">
+        <h3>💬 الشات</h3>
+        <div class="chat-list" id="chatListRoom"></div>
+        <form class="chat-form" data-chat="room">
+          <input type="text" placeholder="اكتب رسالة..." maxlength="200">
+          <button type="submit">➤</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="scrHub">
+    <div class="hub-title">اختاروا لعبة يا <span>عشاق</span> 😍 <small style="display:block;font-size:.75rem;color:var(--mut);font-weight:700">أي واحد يختار.. التاني هيتنقل معاه تلقائي</small></div>
+    <div class="modes">
+      <div class="mode-card" data-mode="wheel"><span class="m-badge">الأشهر 🔥</span><span class="m-emo">🎡</span><h3>عجلة العشاق</h3><p>لف العجلة وشوف هتطلعلك إيه: رومانسي، ضحك، جرأة، عقاب ولا مفاجأة!</p></div>
+      <div class="mode-card" data-mode="tod"><span class="m-emo">🃏</span><h3>صراحة ولا جرأة</h3><p>كروت صراحة محرجة وتحديات جرأة تضحك.. هتقدر تستحمل؟ 👀</p></div>
+      <div class="mode-card" data-mode="compat"><span class="m-badge">احسبوا نسبتكم 💯</span><span class="m-emo">💞</span><h3>اختبار التوافق</h3><p>٨ أسئلة، كل واحد يجاوب على موبايله في السر.. والنتيجة تتكشف سوا!</p></div>
+      <div class="mode-card" data-mode="duel"><span class="m-emo">⚡</span><h3>مين الأسرع؟</h3><p>استنوا الإشارة.. وأول واحد يدوس على موبايله يكسب! الاستعجال يخسّر ❤️</p></div>
+    </div>
+    <div class="hub-foot">
+      <button class="btn btn-gold" id="btnFinish">🏁 خلصنا اللعب — ورينا النتيجة</button>
+      <button class="btn btn-ghost" id="btnExitHub">🚪 خروج من الغرفة</button>
+    </div>
+  </section>
+
+  <section class="screen" id="scrWheel">
+    <div class="back-row"><button class="btn btn-ghost btn-sm backBtn">→ رجوع للألعاب</button></div>
+    <div class="wheel-zone">
+      <div class="wheel-turn">🎯 دور: <b id="wheelTurnName">—</b></div>
+      <div class="wheel-holder"><div class="pointer" id="pointer">📍</div><canvas id="wheelCv"></canvas></div>
+      <button class="btn btn-love" id="btnSpin" style="max-width:360px">🎡 لف العجلة!</button>
+      <p style="color:var(--mut);font-weight:600;font-size:.78rem">الدور بيتبدل بينكم تلقائي بعد كل لفة 😉</p>
+    </div>
+  </section>
+
+  <section class="screen" id="scrTod">
+    <div class="back-row"><button class="btn btn-ghost btn-sm backBtn">→ رجوع للألعاب</button></div>
+    <div class="tod-wrap">
+      <div class="sec-title">🃏 صراحة ولا جرأة <small>دور: <b id="todTurnName">—</b></small></div>
+      <div class="tod-btns">
+        <button class="btn btn-truth" id="btnTruth">😇 صراحة</button>
+        <button class="btn btn-dare" id="btnDare">😈 جرأة</button>
+      </div>
+      <div class="tod-card">
+        <div class="tod-inner" id="todInner">
+          <div class="tod-face tod-front"><span class="qmark">🎴</span><h3>اختاروا صراحة أو جرأة</h3><p>ولو هربتم من التحدي.. هتخسروا قلوب ❤️‍🔥</p></div>
+          <div class="tod-face tod-back"><span class="cat" id="todCat">صراحة</span><span class="big-emo" id="todEmo">😇</span><div class="txt" id="todTxt">...</div></div>
+        </div>
+      </div>
+      <div class="tod-actions" id="todActions">
+        <button class="btn btn-ok" id="btnTodOk">✅ نفذت (+1 ❤️)</button>
+        <button class="btn btn-no" id="btnTodNo">🙈 هربت (-1 ❤️)</button>
+      </div>
+      <div class="wait-note" id="todWait" style="display:none"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="scrCompat">
+    <div class="back-row"><button class="btn btn-ghost btn-sm backBtn">→ رجوع للألعاب</button></div>
+    <div class="compat-wrap">
+      <div class="sec-title">💞 اختبار التوافق <small>كل واحد يجاوب على موبايله في السر 🤫</small></div>
+      <div class="compat-prog" id="compatProg"></div>
+      <div id="compatStage"></div>
+    </div>
+  </section>
+
+  <section class="screen" id="scrDuel">
+    <div class="back-row"><button class="btn btn-ghost btn-sm backBtn">→ رجوع للألعاب</button></div>
+    <div class="duel-wrap">
+      <div class="sec-title">⚡ مين الأسرع؟ <small>٥ جولات — أول واحد يدوس بعد الإشارة يكسب قلبين.. والاستعجال يخسّر!</small></div>
+      <div class="duel-rounds" id="duelRounds"></div>
+      <div class="duel-col">
+        <div style="position:relative">
+          <button class="dz" id="dzMine"><span class="dz-emo">👆</span><span class="dz-name" id="dzMyName">منطقتك</span><span class="dz-hint">دوس هنا بأقصى سرعة لما تشوف 💖</span></button>
+          <div class="duel-center" id="dc"><span class="dc-emo" id="dcEmo">🎮</span><span class="dc-txt" id="dcTxt">اضغط "ابدأ"</span><span class="dc-sub" id="dcSub"></span></div>
+        </div>
+        <button class="dz" id="dzThem"><span class="dz-name" id="dzThemName">المنافس</span><span class="dz-hint">بيلعب من موبايله 📱 — هتحس بضغطاته هنا</span></button>
+      </div>
+      <div style="margin-top:14px;max-width:320px;margin-inline:auto"><button class="btn btn-love" id="btnDuelStart">🚀 ابدأ المعركة</button></div>
+    </div>
+  </section>
+</main>
+
+<button id="fabChat">💬<span class="ub" id="unreadB">0</span></button>
+<div id="chatPanel">
+  <div class="cp-head">💬 الشات <button id="chatClose">✕</button></div>
+  <div class="chat-list" id="chatListGame" style="max-height:34vh"></div>
+  <form class="chat-form" data-chat="game">
+    <input type="text" placeholder="اكتب رسالة حب أو هزار..." maxlength="200">
+    <button type="submit">➤</button>
+  </form>
+</div>
+
+<div id="modal"><div class="modal-card" id="modalCard"></div></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+const S={
+  name:'', pnames:['',''], myIdx:0, isHost:false, started:false, roomCode:null,
+  hearts:[0,0], muted:false, wheelTurn:0, todTurn:0,
+  compat:null, duel:null, chatLog:[], unread:0
+};
+const Net={kind:null,peer:null,conn:null,bc:null};
+const $=id=>document.getElementById(id);
+const esc=t=>{const d=document.createElement('div');d.textContent=String(t);return d.innerHTML};
+const pickIdx=a=>(Math.random()*a.length)|0;
+
+const WHEEL=[
+ {emo:'🌹',label:'رومانسي',color:'#ff4d8d',key:'ROM'},
+ {emo:'😂',label:'ضحك',color:'#f59e0b',key:'FUN'},
+ {emo:'🔥',label:'جرأة',color:'#ef4444',key:'DARE'},
+ {emo:'😈',label:'عقاب',color:'#8b5cf6',key:'PUN'},
+ {emo:'🎲',label:'حظ',color:'#06b6d4',key:'LUCK'},
+ {emo:'❓',label:'سؤال',color:'#22c55e',key:'Q'},
+ {emo:'💋',label:'دلع',color:'#ec4899',key:'DAL'},
+ {emo:'🎁',label:'مفاجأة',color:'#eab308',key:'SUR'},
+];
+const POOLS={
+ ROM:['بُصوا في عين بعض ٣٠ ثانية من غير ضحك.. اللي يضحك الأول يحضن التاني 🤗','قول "بحبك" ٥ مرات، كل مرة بإحساس مختلف 😂❤️','قول ٣ حاجات حلوة في شخصيته/ها بجد من غير تكرار','غنيله/ها أغنية رومانسية في رسالة صوتية بصوت واطي 🎤','قوله/ا إيه أول حاجة شدتك فيه/ها يوم ما شفتوه بعض','ابعتله/ا فويس ٢٠ ثانية من غير كلام.. بس نفس صوتك وهي بتنطق اسمك 🥹','احكيله/ا شكل مستقبلكم سوا بعد ١٠ سنين في جملتين','اكتب اسمه/ها بإيدك على ورقة وصورهاله/ا 📸'],
+ FUN:['قلّد طريقة كلامه/ها وهو/هي جعان في فويس 🍔😂','احكي موقف محرج حصلك بصوت معلق كورة: "ووووووووه!"','اعمل رقصة تخلط الصعيدي بالبريك دانس وصورهاله/ا 💃','قول الحروف الأبجدية بالعكس في فويس ١٥ ثانية.. فشلت؟ ١٠ ضغط!','مثّل مشهد درامي في فويس: "إزاي تعمل فيّا كده يا حبيبي؟!" 😭🎭','ابعت رسالة صوتية لأي حد من العيلة: "أنا بحب المخلل"','اضحك ضحكة ساحرة شريرة ١٠ ثواني في فويس: هاهاهاها 🧙','اتكلم بلهجة مغربية في الشات لحد دورك الجاي!'],
+ DARE:['صور آخر صورة في موبايلك وابعتها له/ها 📸','اقرا له/ها آخر رسالة بعتها لأقرب صاحب عندك','اعترف: إيه آخر حاجة عملتلها سيرش على جوجل؟ 🔍','كلم أي صاحب دلوقتي وقوله "كل سنة وانت طيب" وغنيله','انزل ستاتوس بايخ واقعد دقيقة وبعدين امسحه 😅','قوله/ا أكبر مخاوفك في الحياة بصوت عالي في فويس','وريه/ها سكرين شوت من الاستوديو عندك (على مسؤوليتك 😏)','ابعت لماما: "قررت أطلع رائد فضاء" وقوله/ا عملت إيه 👩‍🚀'],
+ PUN:['التاني يختارلك: ١٠ ضغط أو تقليد فرخة في فويس 🐔','انت "الجرسون" بتاعه/ها ٥ دقايق — يطلب أي طلب تنفذه فوراً!','قول "يا نور عيني" ١٠ مرات بسرعة في فويس.. غلطت؟ من الأول!','ممنوع تقول "لأ" على أي حاجة يقولها لمدة ١٠ دقايق 😱','جبله/ها مية أو عصير وقدمه/ها بانحناء ملكي 👑','سيبه/ها ترسم على إيدك بقلم وانت ساكت','اعمل وصلة رقص وهو/هي بيقيّمك: "٣ من ١٠!" 😂','⚠️ عقاب القلوب: تخسر قلبين فوراً! 💔'],
+ LUCK:['🎁 كسبان ٣ قلوب من غير أي مجهود!','🔁 بدّلوا القلوب مع بعض.. اللي معاه أقل مبسوط دلوقتي!','🎡 لفة مجانية تانية — لف العجلة مرة كمان!','👉 اختار لشريكك تحدي من أي فئة وهو ينفذه','🛡️ حصانة! أول عقاب جاي عليك يتلغي','😘 بوسة على الخد أو الجبين (بالتراضي طبعاً)','❓ اسأل شريكك سؤال وهو مجاوب بصدق','✨ القلب الجاي اللي هتكسبه دوبل!'],
+ Q:['إيه أول انطباع أخدته عني أول ما شفتني؟ 👀','إيه أكتر حاجة فيا بتجننك (بالحلو يعني)؟','إيه أكتر حاجة بتخاف منها في علاقتنا؟','لو اتخانقنا.. مين بيصالح الأول وليه؟','إيه أغرب حلم حلمته عني؟ 🌙','اعترف: إيه الهدية اللي جابهالك ومكنتش عجباك؟ 🎁','هل حصلتلك غيرة قبل كده؟ احكي القصة 😤','إيه الحاجة اللي بعملها من غير ما أحس وبتعصبك؟'],
+ DAL:['شريكك يدلعك: يقولك أي حاجة نفسك تسمعها دلوقتي 🥺','اطلب أي طلب.. لازم يقولك "على عيني" مرة واحدة بس!','ياكلك/تاكلك حاجة بإيده/ا أول ما تقابلوا 🍫','اختارله/ا لقب دلع جديد يناديك بيه في الشات ساعة','مساج كتف دقيقة أول ما تشوفوا بعض.. من غير شكوى','اعمل دخول ملوكي أول ما تقابلوا وهو يستقبلك بالتصفيق 👑'],
+ SUR:['🤫 بطاقة سرية: شريكك يكتبلك رسالة صوتية تقراها لما تكونوا سوا','📱 ابدلوا صور البروفايل مع بعض يوم كامل!','👉 شريكك يختارلك مهمة من أي فئة وينفذها هو كمان معاك','🕵️ قول معلومتين صح وكدبة عن نفسك.. يخمن الكدبة','🎬 مثّلوا مشهد مشهور من فيلم سوا في فيديو','🤳 سيلفي بايخ سوا أول ما تقابلوا.. ويفضل بروفايل أحدكم يوم!'],
+};
+const TRUTHS=['إيه أول انطباع أخدته عني أول ما شفتني؟','هل حصل وفكرت تبعد؟ وليه رجعت؟ 🤔','إيه أكتر حاجة رومانسية عملتها في حياتك؟','اعترف بحاجة كنت مخبيها عني وعايز تقولهالي دلوقتي 🤫','مين في أصحابك كنت شايفه/ا حلو/ة؟ 😅','إيه أكتر موقف زعلتك فيه من غير ما أحس؟','لو تقدر تغيّر حاجة واحدة في شكلي.. هتكون إيه؟ (بأدب!)','إيه أكتر حاجة بعملها بتحسسك إنك محبوب/ة؟','آخر مرة كذبت فيها عليّا كانت إمتى وفي إيه؟ 🙈','لو اتجوزنا.. مين هيحكم البيت؟ جاوب بصدق 😂','إيه أكتر حلم نفسك نحققه سوا؟','إيه الحاجة اللي لو عملتها هتحس إنك مش قادر تستحملني؟'];
+const DARES=['قول "بحبك" بـ ٥ لغات مختلفة.. حتى لو بتألف! في فويس 🎤','غنيله/ها أغنية بصوت مشبح (رايح جاي)','سيبه/ا يختارلك صورة من عندك.. تحطها بروفايل ساعة!','قوله/ا ٣ حاجات لاحظتها فيه/ا النهاردة لأول مرة','سجل فويس قصير تقول فيه "بحبك" بجدية تامة.. ومتسحتوش!','قلّده/ا في فيديو وهو/هي يقيّمك من ١٠ 🎬','اكتب بيت شعر غزل ارتجالي واقراه بإحساس 📜','احكي قصة حبكم بصيغة "فيلم هندي" مبالغ فيه في فويس','اعمل وش بايخ وصوره له/ها وهو/هي يرسمك في الهواء','قوله/ا كل أسماء الدلع اللي بتنادهاله/ا بصوت عالي'];
+const COMPAT_QS=[
+ {q:'لو هنسافر بكرة.. نروح فين؟ 🧳',o:['البحر والرمال 🏖️','الجبال والمغامرة ⛰️','مدينة أوروبية رومانسية 🗼','قاعدون في البيت مع بيتزا 🍕']},
+ {q:'مين بيصالح الأول بعد الخناقة؟ 🤝',o:['أنا دايماً 😌','هو/هي طبعاً 😏','احنا الاتنين مكابرين 🗿','على حسب مين الغلطان']},
+ {q:'الأكلة المفضلة لما نخرج سوا؟ 🍽️',o:['بيتزا وبرجر 🍕','أكل شرقي أصيل (كشري!) 🥘','سي فود 🦐','أي حاجة.. المهم سوا 🥹']},
+ {q:'أهم حاجة في العلاقة؟ 💎',o:['الثقة','الضحك والهزار','الرومانسية','التفاهم من غير كلام']},
+ {q:'مين الغيران أكتر؟ 😤',o:['أنا.. واضح','هو/هي طبعاً','احنا الاتنين نار 🔥','محدش فينا.. رايقين']},
+ {q:'الويكاند المثالي؟ 🌅',o:['خروجات ولف','مسلسلات اليوم كله 📺','زيارات عيلة وأصحاب','نوم.. وبس 😴']},
+ {q:'لو كسبنا مليون جنيه؟ 💰',o:['نسافر حول العالم ✈️','نفتح بيزنس سوا 🏪','نشتري بيت ونستقر 🏡','نحطها في البنك ونعقل 🏦']},
+ {q:'مين بيقول "بحبك" أكتر؟ ❤️',o:['أنا','هو/هي','احنا الاتنين زي بعض','بالنظرات من غير كلام 😌']}];
+
+let AC=null;
+function beep(f,d=.1,t='sine',v=.13){
+  if(S.muted)return;
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();
+  const o=AC.createOscillator(),g=AC.createGain();
+  o.type=t;o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+d);
+  o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d);}catch(e){}
+}
+const sfx={
+ tap(){beep(620,.06,'triangle')},ding(){beep(880,.15,'sine');setTimeout(()=>beep(1174,.2,'sine'),120)},
+ match(){[523,659,784,1047,1319].forEach((f,i)=>setTimeout(()=>beep(f,.18,'triangle',.14),i*100))},
+ no(){[330,262].forEach((f,i)=>setTimeout(()=>beep(f,.2,'sawtooth',.07),i*130))},
+ win(){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16,'triangle',.15),i*110))},
+ heart(){beep(1047,.09,'sine',.1);setTimeout(()=>beep(1319,.12,'sine',.1),90)},
+ tick(){beep(700,.03,'square',.05)},
+ fanfare(){[392,523,659,784,1047,1319,1568].forEach((f,i)=>setTimeout(()=>beep(f,.22,'triangle',.14),i*130))},
+ msg(){beep(880,.06,'sine',.08)}
+};
+$('soundBtn').onclick=()=>{S.muted=!S.muted;$('soundBtn').textContent=S.muted?'🔇':'🔊';};
+
+const fxCv=$('fx'),fxc=fxCv.getContext('2d');
+let parts=[],fxOn=false;
+function resizeFx(){fxCv.width=innerWidth;fxCv.height=innerHeight}
+addEventListener('resize',resizeFx);resizeFx();
+function confetti(n=90){
+  const cols=['#ff4d8d','#ff8fb8','#ffd166','#a855f7','#ff3b6b','#4ade80'];
+  for(let i=0;i<n;i++)parts.push({x:Math.random()*fxCv.width,y:-20-Math.random()*fxCv.height*.4,vx:(Math.random()-.5)*3,vy:2+Math.random()*3.4,s:8+Math.random()*12,c:cols[(Math.random()*cols.length)|0],r:Math.random()*Math.PI,vr:(Math.random()-.5)*.25,life:0,heart:Math.random()<.6});
+  if(!fxOn){fxOn=true;fxLoop();}
+}
+function drawHeart(c,x,y,s,col,rot,al){
+  c.save();c.translate(x,y);c.rotate(rot);c.globalAlpha=al;c.fillStyle=col;
+  c.beginPath();c.moveTo(0,s*.3);
+  c.bezierCurveTo(-s,-s*.5,-s*.4,-s*1.1,0,-s*.4);
+  c.bezierCurveTo(s*.4,-s*1.1,s,-s*.5,0,s*.3);
+  c.fill();c.restore();
+}
+function fxLoop(){
+  fxc.clearRect(0,0,fxCv.width,fxCv.height);
+  parts=parts.filter(p=>p.y<fxCv.height+40&&p.life<520);
+  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.r+=p.vr;p.life++;
+    const al=Math.max(0,1-p.life/520);
+    if(p.heart)drawHeart(fxc,p.x,p.y,p.s,p.c,p.r,al);
+    else{fxc.save();fxc.translate(p.x,p.y);fxc.rotate(p.r);fxc.globalAlpha=al;fxc.fillStyle=p.c;fxc.fillRect(-p.s/2,-p.s/2,p.s,p.s*.7);fxc.restore();}});
+  if(parts.length)requestAnimationFrame(fxLoop);
+  else{fxOn=false;fxc.clearRect(0,0,fxCv.width,fxCv.height);}
+}
+(function(){
+  const h=['💗','💖','❤️','💘','💕','🌹'];const bg=$('heartsBg');
+  for(let i=0;i<16;i++){const d=document.createElement('div');d.className='fh';d.textContent=h[i%h.length];
+  d.style.left=Math.random()*100+'vw';d.style.fontSize=(12+Math.random()*20)+'px';
+  d.style.animationDuration=(9+Math.random()*12)+'s';d.style.animationDelay=(-Math.random()*20)+'s';bg.appendChild(d);}
+})();
+
+let toastT=null;
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600);}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');}
+function setBadge(kind){const b=$('netBadge');b.style.display='inline-flex';b.classList.toggle('local',kind==='local');$('netBadgeTxt').textContent=kind==='local'?'وضع محلي':'متصل أونلاين ✓';}
+function genCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<6;i++)c+=A[(Math.random()*A.length)|0];return c;}
+function normCode(v){return v.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6)}
+function updateScoreBar(animPlayer,amount){
+  $('sbNameA').textContent=S.pnames[0];$('sbNameB').textContent=S.pnames[1];
+  $('sbHrA').textContent=S.hearts[0];$('sbHrB').textContent=S.hearts[1];
+  $('crownA').classList.toggle('show',S.hearts[0]>S.hearts[1]);
+  $('crownB').classList.toggle('show',S.hearts[1]>S.hearts[0]);
+  if(animPlayer!=null&&amount){
+    const anchor=$(animPlayer===0?'sbNameA':'sbNameB');
+    const fl=document.createElement('div');fl.className='floating-heart';
+    fl.textContent=(amount>0?'+':'')+amount+' ❤️';if(amount<0)fl.style.color='#fca5a5';
+    const r=anchor.getBoundingClientRect();
+    fl.style.left=(r.left)+'px';fl.style.top=(r.top-10)+'px';
+    document.body.appendChild(fl);setTimeout(()=>fl.remove(),1300);
+    amount>0?sfx.heart():sfx.no();
+  }
+}
+function addHearts(p,n){S.hearts[p]=Math.max(0,S.hearts[p]+n);updateScoreBar(p,n);}
+function setHearts(h){S.hearts=[h[0],h[1]];updateScoreBar();}
+function showModal(o){
+  const c=$('modalCard');let h='';
+  if(o.emo)h+='<span class="m-emo">'+o.emo+'</span><br>';
+  if(o.cat)h+='<span class="m-cat">'+esc(o.cat)+'</span>';
+  if(o.title)h+='<h2>'+esc(o.title)+'</h2>';
+  if(o.text)h+='<div class="m-txt">'+esc(o.text)+'</div>';
+  h+='<div class="modal-btns" id="modalBtns"></div>';
+  c.innerHTML=h;
+  const bb=$('modalBtns');
+  (o.btns||[{label:'تمام 👌',cls:'btn btn-love',fn:closeModal}]).forEach(b=>{
+    const el=document.createElement('button');el.className=b.cls||'btn btn-love';el.textContent=b.label;
+    el.onclick=()=>{sfx.tap();b.fn&&b.fn();};bb.appendChild(el);});
+  $('modal').classList.add('show');
+}
+function closeModal(){$('modal').classList.remove('show');}
+
+function netSend(o){try{
+  if(Net.kind==='p2p'){if(Net.conn&&Net.conn.open)Net.conn.send(o);}
+  else if(Net.kind==='local'){if(Net.bc)Net.bc.postMessage(o);}
+}catch(e){}}
+function netClose(){
+  try{Net.conn&&Net.conn.close();}catch(e){}
+  try{Net.peer&&Net.peer.destroy();}catch(e){}
+  try{Net.bc&&Net.bc.close();}catch(e){}
+  Net.conn=Net.peer=Net.bc=null;Net.kind=null;
+}
+function startLocalHost(code){
+  Net.kind='local';try{Net.peer&&Net.peer.destroy();}catch(e){}Net.peer=null;
+  Net.bc=new BroadcastChannel('love-'+code);
+  Net.bc.onmessage=e=>onNet(e.data);
+  setBadge('local');
+}
+function createRoom(){
+  const nm=$('nameInput').value.trim();
+  if(!nm){homeErr('⚠️ اكتب اسمك الأول!');return;}
+  S.name=nm;S.isHost=true;S.myIdx=0;S.pnames=[nm,''];S.started=false;
+  S.roomCode=genCode();S.hearts=[0,0];S.chatLog=[];renderChat();
+  showScreen('scrRoom');
+  $('roomCodeView').textContent=S.roomCode;
+  $('pcMeName').textContent=nm;
+  $('pcOppName').textContent='في الانتظار';$('pcOppTag').textContent='لسه مدخلش';$('pcOppAv').textContent='❓';
+  $('pcOpp').classList.remove('ready');
+  $('roomStatusTxt').innerHTML='في انتظار الحب<span class="dots"></span>';
+  sysMsg('اتعملت الغرفة — ابعت الكود لحبيبك/ك 📩');
+  if(window.Peer){
+    Net.kind='p2p';setBadge('p2p');
+    Net.peer=new Peer('love-'+S.roomCode);
+    Net.peer.on('connection',c=>{Net.conn=c;c.on('data',onNet);c.on('close',oppLeft);c.on('error',()=>{});});
+    Net.peer.on('error',e=>{
+      if(Net.conn&&Net.conn.open)return;
+      if(e.type==='unavailable-id'){netClose();S.roomCode=genCode();$('roomCodeView').textContent=S.roomCode;hostP2P();}
+      else{startLocalHost(S.roomCode);sysMsg('⚠️ النت قاطع — اتحولنا للوضع المحلي (تبويبين على نفس الجهاز).');}
+    });
+  }else{startLocalHost(S.roomCode);sysMsg('الوضع المحلي شغال — افتح تبويب تاني وادخل بالكود.');}
+}
+function hostP2P(){
+  Net.kind='p2p';Net.peer=new Peer('love-'+S.roomCode);
+  Net.peer.on('connection',c=>{Net.conn=c;c.on('data',onNet);c.on('close',oppLeft);});
+  Net.peer.on('error',()=>{if(!(Net.conn&&Net.conn.open))startLocalHost(S.roomCode);});
+}
+let joinTO=null;
+function joinRoom(code){
+  const nm=$('nameInput').value.trim();
+  if(!nm){homeErr('⚠️ اكتب اسمك الأول!');return;}
+  if(code.length!==6){homeErr('⚠️ الكود لازم يكون ٦ حروف/أرقام');return;}
+  S.name=nm;S.isHost=false;S.myIdx=1;S.pnames=['',nm];S.started=false;S.roomCode=code;
+  S.hearts=[0,0];S.chatLog=[];renderChat();
+  showScreen('scrRoom');
+  $('roomCodeView').textContent=code;
+  $('pcMeName').textContent=nm;
+  $('pcOppName').textContent='حبيبك/ك';$('pcOppTag').textContent='جاري الاتصال...';$('pcOppAv').textContent='💘';
+  $('roomStatusTxt').innerHTML='جاري الاتصال بالغرفة<span class="dots"></span>';
+  if(window.Peer){
+    Net.kind='p2p';setBadge('p2p');
+    Net.peer=new Peer();
+    Net.peer.on('open',()=>{
+      const c=Net.peer.connect('love-'+code,{reliable:true});
+      Net.conn=c;
+      clearTimeout(joinTO);
+      joinTO=setTimeout(()=>{if(!S.started&&!c.open)fallbackJoin(code);},7000);
+      c.on('open',()=>{clearTimeout(joinTO);setBadge('p2p');netSend({t:'join',name:S.name});});
+      c.on('data',onNet);
+      c.on('close',()=>{if(S.started)oppLeft();});
+      c.on('error',()=>{if(!S.started)fallbackJoin(code);});
+    });
+    Net.peer.on('error',()=>{if(!S.started)fallbackJoin(code);});
+  }else fallbackJoin(code);
+}
+function fallbackJoin(code){
+  clearTimeout(joinTO);if(S.started)return;
+  startLocalHost(code);
+  $('roomStatusTxt').innerHTML='جاري الاتصال (وضع محلي)<span class="dots"></span>';
+  netSend({t:'join',name:S.name});
+  joinTO=setTimeout(()=>{
+    if(!S.started){
+      netClose();showScreen('scrHome');
+      homeErr('❌ مقدرناش نوصل للغرفة. اتأكد من الكود أو خلي حبيبك يعمل غرفة جديدة.');
+      sfx.no();
+    }
+  },4000);
+}
+function homeErr(m){const e=$('homeErr');e.style.display='block';e.textContent=m;sfx.no();}
+function oppLeft(){
+  if(!S.started)return;
+  stopDuelTimers();S.started=false;
+  toast('💔 حبيبك قفل اللعبة');sfx.no();
+  sysMsg('حبيبك قطع الاتصال 💔');
+  setTimeout(exitToHome,1400);
+}
+function exitToHome(){
+  stopDuelTimers();netClose();
+  S.started=false;S.roomCode=null;S.chatLog=[];
+  $('netBadge').style.display='none';
+  $('scoreBar').classList.remove('show');
+  $('fabChat').style.display='none';
+  closeModal();renderChat();
+  showScreen('scrHome');
+}
+
+function onNet(m){
+  if(!m||!m.t)return;
+  switch(m.t){
+    case 'join':
+      if(S.started){netSend({t:'full'});return;}
+      S.pnames[1]=(m.name||'لاعب').slice(0,14);
+      S.started=true;clearTimeout(joinTO);
+      netSend({t:'welcome',name:S.name,hearts:S.hearts});
+      sfx.match();
+      sysMsg(S.pnames[1]+' دخل الغرفة — الحب وصل! 💘');
+      beginHub();break;
+    case 'welcome':
+      if(S.started)return;
+      S.pnames[0]=(m.name||'لاعب').slice(0,14);
+      S.hearts=[m.hearts[0],m.hearts[1]];
+      S.started=true;clearTimeout(joinTO);
+      sfx.match();beginHub();break;
+    case 'full':
+      netClose();S.started=false;showScreen('scrHome');
+      homeErr('😅 الغرفة دي فيها لاعبين بالفعل.');break;
+    case 'chat':
+      pushChat(S.pnames[1-S.myIdx],String(m.text||'').slice(0,200),false);break;
+    case 'leave':
+      stopDuelTimers();if(S.started){S.started=false;toast('👋 حبيبك خرج');setTimeout(exitToHome,1200);}break;
+    case 'go':routeGo(m.m);break;
+    case 'wheelSpin':recvWheelSpin(m);break;
+    case 'wheelDone':S.wheelTurn=m.next;setHearts(m.hearts);closeModal();updateWheelUI();break;
+    case 'tod':doTodFlip(m.kind,m.idx,false);break;
+    case 'todDone':S.todTurn=m.next;setHearts(m.hearts);resetTodCard();break;
+    case 'compatAns':compatRecvAns(m);break;
+    case 'compatNext':compatAdvance();break;
+    case 'compatReset':openCompat();break;
+    case 'duelStart':duelStartLocal();break;
+    case 'duelGo':duelRecvGo();break;
+    case 'duelHit':duelRecvHit(m.p,m.ms);break;
+    case 'duelJump':duelRecvJump(m.p);break;
+    case 'setHearts':setHearts(m.h);break;
+  }
+}
+function routeGo(m){
+  sfx.tap();
+  if(m==='hub')goHub();
+  else if(m==='wheel')openWheel();
+  else if(m==='tod')openTod();
+  else if(m==='compat')openCompat();
+  else if(m==='duel')openDuel();
+}
+function beginHub(){
+  showScreen('scrHub');
+  $('scoreBar').classList.add('show');
+  updateScoreBar();
+  $('fabChat').style.display='block';
+  confetti(70);
+  toast('💘 اللقاء تم! اختاروا لعبة');
+}
+function goHub(){stopDuelTimers();showScreen('scrHub');}
+
+$('btnCreate').onclick=createRoom;
+$('btnJoin').onclick=()=>joinRoom(normCode($('codeInput').value));
+$('codeInput').addEventListener('input',e=>{e.target.value=normCode(e.target.value)});
+$('codeInput').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom(normCode(e.target.value))});
+$('btnCopy').onclick=async()=>{
+  try{await navigator.clipboard.writeText(S.roomCode);toast('📋 الكود اتنسخ — ابعتو لحبيبك!');}
+  catch(e){toast('الكود: '+S.roomCode);}
+};
+$('btnShare').onclick=async()=>{
+  const txt='العب معايا لعبة العشاق 💘 كود الغرفة: '+S.roomCode;
+  if(navigator.share){try{await navigator.share({title:'لعبة العشاق',text:txt});return;}catch(e){}}
+  try{await navigator.clipboard.writeText(txt);toast('📤 الدعوة اتنسخت!');}catch(e){toast(txt);}
+};
+$('btnLeaveRoom').onclick=()=>{netSend({t:'leave'});exitToHome();};
+$('btnExitHub').onclick=()=>{netSend({t:'leave'});toast('👋 خرجت من الغرفة');exitToHome();};
+addEventListener('beforeunload',()=>{if(S.started)netSend({t:'leave'});});
+
+function pushChat(who,text,mine){
+  S.chatLog.push({who,text,mine,sys:false});renderChat();
+  if(!mine){sfx.msg();
+    if(!$('chatPanel').classList.contains('open')){S.unread++;const u=$('unreadB');u.textContent=S.unread;u.classList.add('show');}}
+}
+function sysMsg(t){S.chatLog.push({who:'',text:t,mine:false,sys:true});renderChat();}
+function renderChat(){
+  ['chatListRoom','chatListGame'].forEach(id=>{
+    const el=$(id);if(!el)return;el.innerHTML='';
+    S.chatLog.slice(-60).forEach(m=>{
+      const d=document.createElement('div');
+      if(m.sys){d.className='msg sys';d.textContent=m.text;}
+      else{
+        d.className='msg '+(m.mine?'me':'them');
+        d.innerHTML='<span class="who"></span><span class="txt"></span>';
+        d.querySelector('.who').textContent=m.mine?S.name+' (أنا)':S.pnames[1-S.myIdx];
+        d.querySelector('.txt').textContent=m.text;
+      }
+      el.appendChild(d);
+    });
+    el.scrollTop=el.scrollHeight;
+  });
+}
+document.querySelectorAll('.chat-form').forEach(f=>{
+  f.addEventListener('submit',e=>{
+    e.preventDefault();
+    const inp=f.querySelector('input');const txt=inp.value.trim();
+    if(!txt)return;inp.value='';
+    pushChat(S.name,txt,true);netSend({t:'chat',text:txt});beep(660,.05);
+  });
+});
+$('fabChat').onclick=()=>{
+  $('chatPanel').classList.toggle('open');
+  if($('chatPanel').classList.contains('open')){S.unread=0;$('unreadB').classList.remove('show');
+    setTimeout(()=>{$('chatListGame').scrollTop=$('chatListGame').scrollHeight;},100);}
+};
+$('chatClose').onclick=()=>$('chatPanel').classList.remove('open');
+
+document.querySelectorAll('.mode-card').forEach(mc=>{
+  mc.onclick=()=>{sfx.tap();const m=mc.dataset.mode;netSend({t:'go',m});routeGo(m);};
+});
+document.querySelectorAll('.backBtn').forEach(b=>b.onclick=()=>{sfx.tap();stopDuelTimers();netSend({t:'go',m:'hub'});goHub();});
+$('btnFinish').onclick=()=>{
+  const [a,b]=S.hearts;let emo,title,txt;
+  if(a>b){emo='👑';title=S.pnames[0]+' كسب اللعبة!';txt='النتيجة: '+a+' ❤️ مقابل '+b+' ❤️ — العقاب: الخاسر يجيب شوكولاتة أول ما تقابلوا 🍫';}
+  else if(b>a){emo='👑';title=S.pnames[1]+' كسب اللعبة!';txt='النتيجة: '+b+' ❤️ مقابل '+a+' ❤️ — العقاب: الخاسر يجيب وردة أول ما تقابلوا 🌹';}
+  else{emo='💞';title='تعادل مقدس!';txt='النتيجة '+a+' ❤️ لكل واحد — انتو فعلاً بتكملوا بعض 😍';}
+  confetti(150);sfx.fanfare();
+  showModal({emo,title,text:txt,btns:[
+    {label:'🔁 تصفير القلوب والبداية من جديد',cls:'btn btn-love',fn:()=>{setHearts([0,0]);netSend({t:'setHearts',h:[0,0]});closeModal();toast('💘 يلا من الأول!');}},
+    {label:'🏠 كمّلوا لعب',cls:'btn btn-ghost',fn:closeModal}]});
+};
+
+let wheelAngle=0,wheelSpinning=false,lastTickSeg=-1;
+const wheelCv=$('wheelCv');
+function sizeWheel(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  const size=wheelCv.parentElement.clientWidth;
+  wheelCv.width=size*dpr;wheelCv.height=size*dpr;
+  const ctx=wheelCv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx,size};
+}
+function drawWheel(){
+  const {ctx,size}=sizeWheel();
+  const R=size/2,cx=R,cy=R,seg=Math.PI*2/WHEEL.length;
+  ctx.clearRect(0,0,size,size);
+  WHEEL.forEach((w,i)=>{
+    const a0=wheelAngle+i*seg,a1=a0+seg;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,R-4,a0,a1);ctx.closePath();
+    ctx.fillStyle=w.color;ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.35)';ctx.lineWidth=2;ctx.stroke();
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(a0+seg/2);
+    ctx.textAlign='center';ctx.fillStyle='#fff';ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=4;
+    ctx.font='700 '+(size*.055)+'px Cairo';ctx.fillText(w.label,R*.58,4);
+    ctx.font=(size*.085)+'px serif';ctx.fillText(w.emo,R*.80,5);
+    ctx.restore();
+  });
+  ctx.beginPath();ctx.arc(cx,cy,R*.13,0,Math.PI*2);
+  ctx.fillStyle='#1b0a24';ctx.fill();
+  ctx.strokeStyle='rgba(255,209,102,.7)';ctx.lineWidth=3;ctx.stroke();
+  ctx.font=(size*.11)+'px serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText('💘',cx,cy+2);
+}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if($('scrWheel').classList.contains('active'))drawWheel();});
+addEventListener('resize',()=>{if($('scrWheel').classList.contains('active'))drawWheel();});
+function openWheel(){showScreen('scrWheel');updateWheelUI();requestAnimationFrame(drawWheel);}
+function updateWheelUI(){
+  $('wheelTurnName').textContent=S.pnames[S.wheelTurn];
+  const mine=S.wheelTurn===S.myIdx;
+  $('btnSpin').disabled=!mine||wheelSpinning;
+  $('btnSpin').textContent=mine?'🎡 لف العجلة!':'⏳ دور '+S.pnames[S.wheelTurn]+'...';
+}
+function segIndexAt(angle){
+  const seg=Math.PI*2/WHEEL.length;
+  const p=(-Math.PI/2-angle)%(Math.PI*2);
+  return Math.floor((p<0?p+Math.PI*2:p)/seg)%WHEEL.length;
+}
+$('btnSpin').onclick=()=>{
+  if(wheelSpinning||S.wheelTurn!==S.myIdx)return;
+  const target=wheelAngle+(5+Math.random()*3)*Math.PI*2+Math.random()*Math.PI*2;
+  const segIdx=segIndexAt(target);
+  const key=WHEEL[segIdx].key;
+  const idx=pickIdx(POOLS[key]);
+  netSend({t:'wheelSpin',target,key,idx});
+  animateWheel(target,()=>wheelResult(key,idx));
+};
+function recvWheelSpin(m){
+  if(wheelSpinning)return;
+  animateWheel(m.target,()=>wheelResult(m.key,m.idx));
+}
+function animateWheel(target,done){
+  wheelSpinning=true;updateWheelUI();
+  $('btnSpin').textContent='🌀 بتلف...';
+  const start=wheelAngle,dur=4300,t0=performance.now();
+  lastTickSeg=-1;
+  function step(t){
+    const p=Math.min(1,(t-t0)/dur);
+    const e=1-Math.pow(1-p,3.2);
+    wheelAngle=start+(target-start)*e;
+    drawWheel();
+    const cur=segIndexAt(wheelAngle);
+    if(cur!==lastTickSeg){lastTickSeg=cur;sfx.tick();const pt=$('pointer');pt.classList.add('tick');setTimeout(()=>pt.classList.remove('tick'),90);}
+    if(p<1)requestAnimationFrame(step);
+    else{wheelAngle=target%Math.PI*2;drawWheel();wheelSpinning=false;done();}
+  }
+  requestAnimationFrame(step);
+}
+function wheelResult(key,idx){
+  const who=S.wheelTurn,task=POOLS[key][idx],w=WHEEL.find(x=>x.key===key);
+  sfx.ding();
+  const mine=who===S.myIdx;
+  let title=w.label+' — دور '+S.pnames[who]+'!',btns;
+  if(key==='LUCK'){
+    btns=mine?[{label:'👌 تمام، اتنفذ',cls:'btn btn-love',fn:()=>{
+      if(task.includes('٣ قلوب'))addHearts(who,3);
+      else if(task.includes('بدّل')){setHearts([S.hearts[1],S.hearts[0]]);toast('🔁 اتبدلت القلوب!');}
+      else if(task.includes('دوبل'))addHearts(who,2);
+      else addHearts(who,1);
+      finishWheel();
+    }}]:[];
+  }else if(key==='PUN'&&task.includes('عقاب القلوب')){
+    btns=mine?[{label:'💔 اتنفذ — خسرت قلبين',cls:'btn btn-love',fn:()=>{addHearts(who,-2);finishWheel();}}]:[];
+  }else{
+    btns=mine?[
+      {label:'✅ نفذت التحدي (+2 ❤️)',cls:'btn btn-love',fn:()=>{addHearts(who,2);confetti(50);finishWheel();}},
+      {label:'🙈 هربت منه (-1 ❤️)',cls:'btn btn-no',fn:()=>{addHearts(who,-1);finishWheel();}}
+    ]:[];
+  }
+  if(!mine)btns=[{label:'👀 مستنيين '+S.pnames[who]+' ينفذ...',cls:'btn btn-ghost',fn:()=>{}}];
+  showModal({emo:w.emo,cat:w.label,title,text:task,btns});
+}
+function finishWheel(){
+  const next=1-S.wheelTurn;
+  S.wheelTurn=next;
+  netSend({t:'wheelDone',hearts:S.hearts,next});
+  closeModal();updateWheelUI();
+}
+
+let todUsed={T:new Set(),D:new Set()};
+function openTod(){
+  showScreen('scrTod');resetTodCard();updateTodUI();
+}
+function updateTodUI(){
+  $('todTurnName').textContent=S.pnames[S.todTurn];
+  const mine=S.todTurn===S.myIdx;
+  $('btnTruth').disabled=!mine;$('btnDare').disabled=!mine;
+  $('btnTruth').textContent=mine?'😇 صراحة':'⏳ مستنيين اختياره...';
+  $('btnDare').textContent=mine?'😈 جرأة':'👀';
+}
+function resetTodCard(){
+  $('todInner').classList.remove('flipped');
+  $('todActions').classList.remove('show');
+  $('todWait').style.display='none';
+  updateTodUI();
+}
+function chooseTod(kind){
+  if(S.todTurn!==S.myIdx)return;
+  const pool=kind==='T'?TRUTHS:DARES;
+  let used=todUsed[kind];if(used.size>=pool.length)used.clear();
+  let i;do{i=pickIdx(pool);}while(used.has(i));used.add(i);
+  netSend({t:'tod',kind,idx:i});
+  doTodFlip(kind,i,true);
+}
+$('btnTruth').onclick=()=>{sfx.tap();chooseTod('T');};
+$('btnDare').onclick=()=>{sfx.tap();chooseTod('D');};
+function doTodFlip(kind,idx,mine){
+  const pool=kind==='T'?TRUTHS:DARES;
+  $('todCat').textContent=kind==='T'?'😇 صراحة':'😈 جرأة';
+  $('todEmo').textContent=kind==='T'?'😇':'🔥';
+  $('todTxt').textContent=pool[idx];
+  $('todInner').classList.add('flipped');
+  $('todActions').classList.remove('show');
+  setTimeout(()=>{
+    sfx.ding();
+    if(S.todTurn===S.myIdx){$('todActions').classList.add('show');}
+    else{const w=$('todWait');w.style.display='block';w.textContent='👀 مستنيين '+S.pnames[S.todTurn]+' ينفذ...';}
+  },550);
+}
+$('btnTodOk').onclick=()=>{
+  addHearts(S.todTurn,1);confetti(40);
+  toast('👏 برافو يا '+S.pnames[S.todTurn]+'!');
+  finishTod();
+};
+$('btnTodNo').onclick=()=>{
+  addHearts(S.todTurn,-1);
+  toast('😂 '+S.pnames[S.todTurn]+' هرب من التحدي!');
+  finishTod();
+};
+function finishTod(){
+  const next=1-S.todTurn;S.todTurn=next;
+  netSend({t:'todDone',hearts:S.hearts,next});
+  resetTodCard();
+}
+
+function openCompat(){
+  S.compat={qi:0,phase:'answer',myA:null,thA:null,matches:0};
+  showScreen('scrCompat');renderCompat();
+}
+function renderCompat(){
+  const c=S.compat;if(!c)return;
+  const prog=$('compatProg');prog.innerHTML='';
+  for(let i=0;i<COMPAT_QS.length;i++){
+    const s=document.createElement('span');
+    if(i<c.qi||(i===c.qi&&c.phase==='reveal'))s.classList.add('done');
+    prog.appendChild(s);
+  }
+  const st=$('compatStage');
+  if(c.qi>=COMPAT_QS.length){renderCompatSummary();return;}
+  const q=COMPAT_QS[c.qi];
+  if(c.phase==='answer'){
+    st.innerHTML='<div class="card"><div class="compat-qnum">السؤال '+(c.qi+1)+' من '+COMPAT_QS.length+' — جاوب/ي يا '+esc(S.name)+'</div>'+
+      '<div class="compat-q">'+esc(q.q)+'</div><div class="opts" id="compatOpts"></div>'+
+      '<div class="wait-note" id="compatWait" style="display:none"></div></div>';
+    const ob=$('compatOpts');
+    q.o.forEach((o,i)=>{
+      const b=document.createElement('button');b.className='opt-btn';b.textContent=o;
+      if(c.myA!==null){b.disabled=true;if(i===c.myA)b.classList.add('picked');}
+      b.onclick=()=>{
+        if(c.myA!==null)return;
+        sfx.tap();c.myA=i;
+        netSend({t:'compatAns',q:c.qi,a:i});
+        if(c.thA!==null)compatReveal();else renderCompat();
+      };
+      ob.appendChild(b);
+    });
+    if(c.myA!==null&&c.thA===null){
+      const w=$('compatWait');w.style.display='block';
+      w.textContent='⏳ اجابتك اتبعتت.. مستنيين '+S.pnames[1-S.myIdx]+' يجاوب';
+    }
+  }else if(c.phase==='reveal'){
+    const match=c.myA===c.thA;
+    const ansOf=p=>p===S.myIdx?q.o[c.myA]:q.o[c.thA];
+    st.innerHTML='<div class="card"><div class="compat-qnum">النتيجة 👇</div>'+
+      '<div class="compat-q">'+esc(q.q)+'</div>'+
+      '<div class="reveal-grid">'+
+        '<div class="reveal-card"><div class="r-emo">'+(S.myIdx===0?'🧑‍🦱':'👩')+'</div><div class="r-name">'+esc(S.pnames[0])+'</div><div class="r-ans">'+esc(ansOf(0))+'</div></div>'+
+        '<div class="reveal-card"><div class="r-emo">'+(S.myIdx===1?'🧑‍🦱':'👩')+'</div><div class="r-name">'+esc(S.pnames[1])+'</div><div class="r-ans">'+esc(ansOf(1))+'</div></div>'+
+      '</div>'+
+      '<div class="verdict '+(match?'match':'nomatch')+'">'+(match?
+        ['توافق خرافي!! 🤯❤️','يا نهار أبيض.. انتو عقل واحد!','توأم روح بجد 👯','فاهمين بعض من غير كلام'][c.qi%4]:
+        ['يا خبر! من كوكبين مختلفين 😂','الخلاف بيخلي الحب أحلى 😅','هههه إزاي مش متفقين كده؟!','+1 قلب لكل واحد على المجهود 💪'][c.qi%4])+'</div>'+
+      '<button class="btn btn-love" id="compatNext">'+(c.qi<COMPAT_QS.length-1?'السؤال الجاي ←':'🎯 شوفوا نسبة التوافق')+'</button></div>';
+    $('compatNext').onclick=()=>{sfx.tap();netSend({t:'compatNext'});};
+  }
+}
+function compatRecvAns(m){
+  const c=S.compat;if(!c||m.q!==c.qi||c.thA!==null)return;
+  c.thA=m.a;
+  if(c.myA!==null&&c.phase==='answer')compatReveal();
+}
+function compatReveal(){
+  const c=S.compat;
+  c.phase='reveal';
+  const match=c.myA===c.thA;
+  if(match){c.matches++;addHearts(0,3);setTimeout(()=>addHearts(1,3),350);confetti(70);sfx.match();}
+  else{addHearts(0,1);setTimeout(()=>addHearts(1,1),300);sfx.no();}
+  renderCompat();
+}
+function compatAdvance(){
+  const c=S.compat;if(!c)return;
+  c.qi++;c.phase='answer';c.myA=null;c.thA=null;
+  renderCompat();
+}
+function renderCompatSummary(){
+  const c=S.compat;
+  const pct=Math.round(c.matches/COMPAT_QS.length*100);
+  let emo,title,msg;
+  if(pct>=75){emo='💍';title='توأم روح رسمي!';msg='نسبة توافق '+pct+'%! انتو مش محتاجين أسئلة.. محتاجين فرح 🎉';confetti(150);sfx.fanfare();}
+  else if(pct>=50){emo='💞';title='توافق جميل مع شقاوة';msg='نسبة توافق '+pct+'%! فيه تفاهم وفيه خناق لطيف.. أحلى تركيبة 😄';confetti(80);sfx.match();}
+  else if(pct>=25){emo='😅';title='انتو من مدرستين مختلفين';msg='نسبة توافق '+pct+'%! بس الحب الحقيقي بيتبنى مش بيتقاس ❤️‍🔥';sfx.ding();}
+  else{emo='🛸';title='من كوكبين مختلفين!';msg='نسبة توافق '+pct+'%! معجزة إنكم لقيتوا بعض أصلاً 😂';sfx.no();}
+  $('compatStage').innerHTML='<div class="card" style="text-align:center"><span style="font-size:3.4rem;display:inline-block;animation:bob 2s infinite">'+emo+'</span>'+
+    '<h2 style="font-weight:900;font-size:1.4rem;margin:10px 0">'+title+'</h2>'+
+    '<div style="font-size:3rem;font-weight:900;background:linear-gradient(90deg,#ffd166,#ff4d8d);-webkit-background-clip:text;background-clip:text;color:transparent">'+pct+'%</div>'+
+    '<p style="color:var(--mut);font-weight:700;margin:10px 0 18px;line-height:1.9">'+msg+'<br>اتفقتوا في '+c.matches+' من '+COMPAT_QS.length+' أسئلة</p>'+
+    '<button class="btn btn-love" id="compatAgain">🔄 العبوا الاختبار تاني</button></div>';
+  $('compatAgain').onclick=()=>{sfx.tap();netSend({t:'compatReset'});openCompat();};
+}
+
+function openDuel(){
+  showScreen('scrDuel');stopDuelTimers();
+  S.duel={results:[],armed:false,t0:0,running:false,goTimer:null,lateTimer:null,hits:[null,null],pendingGo:false};
+  $('dzMyName').textContent='منطقتك يا '+S.name;
+  $('dzThemName').textContent='منطقة '+S.pnames[1-S.myIdx];
+  renderDuelRounds();
+  dc('🎮','اضغطوا "ابدأ المعركة"','أي واحد يضغط.. التاني هيتنقل معاه');
+  $('btnDuelStart').style.display='block';
+}
+function stopDuelTimers(){
+  const d=S.duel;if(!d)return;
+  if(d.goTimer){clearTimeout(d.goTimer);d.goTimer=null;}
+  if(d.lateTimer){clearTimeout(d.lateTimer);d.lateTimer=null;}
+  d.armed=false;d.pendingGo=false;
+}
+function renderDuelRounds(){
+  const r=$('duelRounds');r.innerHTML='';
+  for(let i=0;i<5;i++){
+    const s=document.createElement('span');
+    const res=S.duel&&S.duel.results[i];
+    if(res===0)s.className='w0';else if(res===1)s.className='w1';else if(res===-1)s.className='wx';
+    r.appendChild(s);
+  }
+}
+function dc(emo,txt,sub,go){
+  $('dcEmo').textContent=emo;$('dcTxt').textContent=txt;$('dcSub').textContent=sub||'';
+  $('dc').classList.toggle('go',!!go);
+}
+$('btnDuelStart').onclick=()=>{
+  if(S.duel&&S.duel.running)return;
+  sfx.tap();
+  netSend({t:'duelStart'});
+  duelStartLocal();
+};
+function duelStartLocal(){
+  stopDuelTimers();
+  S.duel={results:[],armed:false,t0:0,running:true,goTimer:null,lateTimer:null,hits:[null,null],pendingGo:false};
+  $('btnDuelStart').style.display='none';
+  renderDuelRounds();
+  dc('🔴','استعدوا...','الجولة الجاية قربت');
+  if(S.isHost)scheduleGo();
+}
+function scheduleGo(){
+  const d=S.duel;if(!d||!d.running)return;
+  if(d.results.length>=5){endDuel();return;}
+  if(d.goTimer)clearTimeout(d.goTimer);
+  d.pendingGo=true;
+  d.goTimer=setTimeout(()=>{
+    d.goTimer=null;
+    d.armed=true;d.t0=performance.now();
+    netSend({t:'duelGo'});
+    goFx();
+  },1300+Math.random()*2600);
+}
+function duelRecvGo(){
+  const d=S.duel;if(!d||!d.running)return;
+  d.armed=true;d.t0=performance.now();
+  goFx();
+  if(d.lateTimer)clearTimeout(d.lateTimer);
+  d.lateTimer=setTimeout(()=>{if(d.armed&&!d.hits[S.myIdx])sendDuelHit(99999);},3200);
+}
+function goFx(){
+  dc('💖','دوس دلوقتي!!!','',true);
+  beep(1200,.1,'square',.12);setTimeout(()=>beep(1200,.1,'square',.12),120);
+}
+$('dzMine').onclick=()=>{
+  const d=S.duel;if(!d||!d.running)return;
+  if(!d.armed){
+    netSend({t:'duelJump',p:S.myIdx});
+    duelHandleJump(S.myIdx,true);
+    return;
+  }
+  sendDuelHit(Math.round(performance.now()-d.t0));
+};
+function sendDuelHit(ms){
+  const d=S.duel;if(!d||d.hits[S.myIdx]!=null)return;
+  netSend({t:'duelHit',p:S.myIdx,ms});
+  duelHandleHit(S.myIdx,ms);
+}
+function duelRecvHit(p,ms){
+  duelHandleHit(p,ms);
+  if(p!==S.myIdx){const z=$('dzThem');z.classList.add('flash');setTimeout(()=>z.classList.remove('flash'),400);}
+}
+function duelHandleHit(p,ms){
+  const d=S.duel;if(!d||!d.running)return;
+  d.hits[p]=ms;d.armed=false;
+  $('dc').classList.remove('go');
+  if(d.lateTimer){clearTimeout(d.lateTimer);d.lateTimer=null;}
+  if(d.hits[0]!=null&&d.hits[1]!=null)duelResolve();
+}
+function duelResolve(){
+  const d=S.duel;
+  const a=d.hits[0],b=d.hits[1];
+  let winner=a<b?0:b<a?1:-1;
+  d.results.push(winner);renderDuelRounds();
+  if(winner>=0){
+    addHearts(winner,2);confetti(60);sfx.win();
+    dc('🏆',S.pnames[winner]+' كسب الجولة!','⚡ '+a+' ملي ثانية مقابل '+b);
+  }else{
+    dc('🤝','تعادل في السرعة!','قلوبكم بتدق مع بعض ❤️');
+  }
+  duelContinue();
+}
+function duelRecvJump(p){duelHandleJump(p,false);}
+function duelHandleJump(p,self){
+  const d=S.duel;if(!d||!d.running)return;
+  if(d.goTimer){clearTimeout(d.goTimer);d.goTimer=null;}
+  d.armed=false;d.hits=[null,null];
+  addHearts(p,-1);addHearts(1-p,1);
+  d.results.push(-1);renderDuelRounds();
+  sfx.no();
+  dc('⚡','استعجلت يا '+S.pnames[p]+'!','😂 -1 قلب.. والتاني +1');
+  duelContinue();
+}
+function duelContinue(){
+  const d=S.duel;if(!d)return;
+  setTimeout(()=>{
+    if(!S.duel||!S.duel.running)return;
+    if(S.duel.results.length>=5){endDuel();return;}
+    if(S.isHost)scheduleGo();
+    else dc('⏳','استنى الجولة الجاية...','');
+  },1800);
+}
+function endDuel(){
+  const d=S.duel;if(!d)return;
+  d.running=false;
+  const w0=d.results.filter(r=>r===0).length,w1=d.results.filter(r=>r===1).length;
+  let emo,title,txt;
+  if(w0>w1){emo='⚡';title=S.pnames[0]+' هو الأسرع!';txt='كسب '+w0+' جولات مقابل '+w1+' — العقاب المقترح: الخاسر يبعت فويس غنا 😂';}
+  else if(w1>w0){emo='⚡';title=S.pnames[1]+' هو الأسرع!';txt='كسب '+w1+' جولات مقابل '+w0+' — العقاب المقترح: الخاسر يبعت صورة بايخة لوشه 🤪';}
+  else{emo='🤝';title='تعادل! نفس السرعة';txt='يمكن قلوبكم بتدق بنفس الإيقاع ❤️';}
+  confetti(100);sfx.fanfare();
+  dc('🏁','خلصت الجولات','');
+  showModal({emo,title,text:txt,btns:[
+    {label:'🔄 العبوا تاني',cls:'btn btn-love',fn:()=>{closeModal();netSend({t:'duelStart'});duelStartLocal();}},
+    {label:'🏠 رجوع للألعاب',cls:'btn btn-ghost',fn:()=>{closeModal();netSend({t:'go',m:'hub'});goHub();}}]});
+}
+
+(function(){
+  const p=new URLSearchParams(location.search).get('room');
+  if(p){const c=normCode(p);if(c.length===6)setTimeout(()=>{$('codeInput').value=c;toast('🔑 الكود اتصلق — اكتب اسمك ودوس انضم!');},400);}
+})();
+</script>
+</body>
+</html>
